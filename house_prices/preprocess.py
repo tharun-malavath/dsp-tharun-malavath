@@ -8,18 +8,6 @@ def preprocess_data(
     encoder: OneHotEncoder = None,
     num_imputer: SimpleImputer = None,
 ) -> Tuple[pd.DataFrame, OneHotEncoder, SimpleImputer]:
-    """
-    Preprocess the input dataframe:
-    - Split numeric/categorical columns
-    - Impute missing numeric values
-    - One-hot encode categorical columns
-
-    Returns:
-        X_prepared: Preprocessed dataframe
-        encoder: fitted OneHotEncoder
-        num_imputer: fitted SimpleImputer
-    If fit=False, use existing encoder and imputer (for inference)
-    """
     cat_cols = df.select_dtypes(include=["object"]).columns
     num_cols = df.select_dtypes(exclude=["object"]).columns
     if fit:
