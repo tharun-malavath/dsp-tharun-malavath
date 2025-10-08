@@ -8,6 +8,7 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 from house_prices.preprocess import preprocess_data
 def build_model(df: pd.DataFrame) -> Dict[str, float]:
+<<<<<<< HEAD
     """
     Train a Linear Regression model for house prices.
 
@@ -24,6 +25,8 @@ def build_model(df: pd.DataFrame) -> Dict[str, float]:
     Returns:
         dict: Model performance metrics, e.g., {"rmse": 0.18}.
     """
+=======
+>>>>>>> a736287d9d1c4f2d7d77235a6aaa670677f42e5a
     X = df.drop("SalePrice", axis=1)
     y = df["SalePrice"]
     X_train, X_test, y_train, y_test = train_test_split(
@@ -39,9 +42,7 @@ def build_model(df: pd.DataFrame) -> Dict[str, float]:
     rmse = np.sqrt(mean_squared_error(y_test, y_pred))
     if not os.path.exists("../models"):
         os.makedirs("../models")
-
     joblib.dump(model, "../models/model.joblib")
     joblib.dump(encoder, "../models/encoder.joblib")
     joblib.dump(num_imputer, "../models/num_imputer.joblib")
-
     return {"rmse": rmse}

@@ -8,6 +8,7 @@ def preprocess_data(
     encoder: OneHotEncoder = None,
     num_imputer: SimpleImputer = None,
 ) -> Tuple[pd.DataFrame, OneHotEncoder, SimpleImputer]:
+<<<<<<< HEAD
     """
     Preprocess the input dataframe:
     - Split numeric/categorical columns
@@ -20,6 +21,8 @@ def preprocess_data(
         num_imputer: fitted SimpleImputer
     If fit=False, use existing encoder and imputer (for inference)
     """
+=======
+>>>>>>> a736287d9d1c4f2d7d77235a6aaa670677f42e5a
     cat_cols = df.select_dtypes(include=["object"]).columns
     num_cols = df.select_dtypes(exclude=["object"]).columns
     if fit:
@@ -52,5 +55,4 @@ def preprocess_data(
     X_prepared = pd.concat(
         [df_num.reset_index(drop=True), df_cat.reset_index(drop=True)], axis=1
     )
-
     return X_prepared, encoder, num_imputer
